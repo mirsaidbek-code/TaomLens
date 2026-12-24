@@ -68,6 +68,8 @@ export type Lugat = {
   tilNomi: string;
   maslahatRasm: string;
   sanaTanlang: string;
+  aiHisoblash: string;
+  hisoblanmoqda: string;
 };
 
 export const LUGAT: Record<Til, Lugat> = {
@@ -143,6 +145,8 @@ export const LUGAT: Record<Til, Lugat> = {
     tilNomi: "Til",
     maslahatRasm: "Taom yaxshi yoritilgan va to'liq ko'rinsin.",
     sanaTanlang: "Sanani tanlang",
+    aiHisoblash: "Kaloriyani hisoblash (AI)",
+    hisoblanmoqda: "Hisoblanmoqda...",
   },
   ru: {
     shior: "Сфотографируйте еду — ИИ посчитает калории и БЖУ.",
@@ -216,6 +220,8 @@ export const LUGAT: Record<Til, Lugat> = {
     tilNomi: "Язык",
     maslahatRasm: "Сделайте чёткое фото при хорошем освещении.",
     sanaTanlang: "Выберите дату",
+    aiHisoblash: "Рассчитать калории (ИИ)",
+    hisoblanmoqda: "Расчёт...",
   },
   en: {
     shior: "Snap a photo of your meal — AI calculates calories and macros.",
@@ -289,5 +295,7 @@ export const LUGAT: Record<Til, Lugat> = {
     tilNomi: "Language",
     maslahatRasm: "Make sure the dish is well-lit and fully visible.",
     sanaTanlang: "Select date",
+    aiHisoblash: "Calculate calories (AI)",
+    hisoblanmoqda: "Calculating...",
   },
 };

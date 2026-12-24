@@ -135,3 +135,56 @@ export async function rasmniTahlilQil(
 
   throw oxirgiXato;
 }
+
+export type MatnHisobNatija = {
+  kaloriya: number;
+  oqsil: number;
+  yog: number;
+  uglevod: number;
+};
+
+export async function matndanHisobla(
+  nomi: string,
+  gramm: number,
+  til: Til = "uz",
+): Promise<MatnHisobNatija> {
+  const kalit = process.env.GEMINI_API_KEY;
+  if (!kalit) throw new Error("GEMINI_API_KEY sozlanmagan");
+
+  const ai = new GoogleGenAI({ apiKey: kalit });
+  const prompt = `Sen aniq ovqatlanish yordamchisisan (o'zbek va jahon taomlarini yaxshi bilasan).
+Taom: "${nomi}"
+Og'irligi: ${gramm} gramm.
+Shu ${gramm} gramm porsiya uchun jami kaloriya (kkal), oqsil (g), yog' (g) va uglevod (g) ni hisobla.
+Javob tili konteksti: ${TIL_YOZUVI[til]}. Faqat JSON qaytar.`;
+
+  const javob = await ai.models.generateContent({
+    model: "gemini-3.5-flash-lite",
+    contents: [{ text: prompt }],
+    config: {
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          kaloriya: { type: Type.NUMBER },
+          oqsil: { type: Type.NUMBER },
+          yog: { type: Type.NUMBER },
+          uglevod: { type: Type.NUMBER },
+        },
+        required: ["kaloriya", "oqsil", "yog", "uglevod"],
+      },
+    },
+  });
+
+  const matn = javob.text;
+  if (!matn) throw new Error("AI bo'sh javob qaytardi");
+  const n = JSON.parse(matn) as Partial<MatnHisobNatija>;
+  const son = (v: unknown) => Math.max(0, Math.round(Number(v) || 0));
+
+  return {
+    kaloriya: son(n.kaloriya),
+    oqsil: son(n.oqsil),
+    yog: son(n.yog),
+    uglevod: son(n.uglevod),
+  };
+}

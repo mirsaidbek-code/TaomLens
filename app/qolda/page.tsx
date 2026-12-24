@@ -6,16 +6,44 @@ import { useRouter } from "next/navigation";
 import { useTil } from "@/components/TilProvider";
 
 export default function QoldaSahifa() {
-  const { t } = useTil();
+  const { til, t } = useTil();
   const router = useRouter();
   const [nomi, setNomi] = useState("");
-  const [gramm, setGramm] = useState("");
+  const [gramm, setGramm] = useState("250");
   const [kaloriya, setKaloriya] = useState("");
   const [oqsil, setOqsil] = useState("");
   const [yog, setYog] = useState("");
   const [uglevod, setUglevod] = useState("");
+  const [hisobJarayon, setHisobJarayon] = useState(false);
   const [jarayon, setJarayon] = useState(false);
   const [xato, setXato] = useState("");
+
+  async function aiHisobla() {
+    const g = Number(gramm);
+    if (!nomi.trim() || !Number.isFinite(g) || g <= 0) {
+      setXato("Avval taom nomi va grammini kiriting.");
+      return;
+    }
+    setHisobJarayon(true);
+    setXato("");
+    try {
+      const r = await fetch("/api/tahlil/matn", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nomi: nomi.trim(), gramm: g, til }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.xato || "Hisoblab bo'lmadi.");
+      setKaloriya(String(d.kaloriya));
+      setOqsil(String(d.oqsil));
+      setYog(String(d.yog));
+      setUglevod(String(d.uglevod));
+    } catch (err) {
+      setXato(err instanceof Error ? err.message : "Xatolik");
+    } finally {
+      setHisobJarayon(false);
+    }
+  }
 
   async function saqla(e: FormEvent) {
     e.preventDefault();
@@ -63,26 +91,14 @@ export default function QoldaSahifa() {
         onSubmit={saqla}
         className="bg-sirt rounded-orta p-4 shadow-[0_1px_3px_rgba(27,42,34,.08)] flex flex-col gap-3"
       >
-        <label className="flex flex-col gap-1 text-sm text-matn-ikkinchi">
-          {t.taomNomi}
-          <input
-            required
-            value={nomi}
-            onChange={(e) => setNomi(e.target.value)}
-            placeholder="Osh"
-            className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
-          />
-        </label>
-
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-[1fr_110px] gap-3">
           <label className="flex flex-col gap-1 text-sm text-matn-ikkinchi">
-            {t.kkal}
+            {t.taomNomi}
             <input
-              type="number"
-              min={0}
               required
-              value={kaloriya}
-              onChange={(e) => setKaloriya(e.target.value)}
+              value={nomi}
+              onChange={(e) => setNomi(e.target.value)}
+              placeholder="Osh"
               className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
             />
           </label>
@@ -90,13 +106,34 @@ export default function QoldaSahifa() {
             {t.porsiya} ({t.gramm})
             <input
               type="number"
-              min={0}
+              min={1}
               value={gramm}
               onChange={(e) => setGramm(e.target.value)}
               className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
             />
           </label>
         </div>
+
+        <button
+          type="button"
+          onClick={aiHisobla}
+          disabled={hisobJarayon || !nomi.trim() || !gramm}
+          className="h-12 rounded-kichik border-[1.5px] border-asosiy text-asosiy font-semibold bg-white disabled:opacity-50"
+        >
+          {hisobJarayon ? t.hisoblanmoqda : t.aiHisoblash}
+        </button>
+
+        <label className="flex flex-col gap-1 text-sm text-matn-ikkinchi">
+          {t.kkal}
+          <input
+            type="number"
+            min={0}
+            required
+            value={kaloriya}
+            onChange={(e) => setKaloriya(e.target.value)}
+            className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+          />
+        </label>
 
         <div className="grid grid-cols-3 gap-2">
           <label className="flex flex-col gap-1 text-xs text-matn-ikkinchi">
@@ -131,6 +168,7 @@ export default function QoldaSahifa() {
           </label>
         </div>
 
+        <p className="text-xs text-matn-ikkinchi">{t.taxminiyOgoh}</p>
         {xato && <p className="text-sm text-xato">{xato}</p>}
 
         <button
