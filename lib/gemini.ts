@@ -56,7 +56,7 @@ export async function rasmniTahlilQil(
   for (let urinish = 0; urinish < 2; urinish++) {
     try {
       const javob = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
         contents: [
           { inlineData: { data: base64, mimeType } },
           { text: promptYasa(til) },
