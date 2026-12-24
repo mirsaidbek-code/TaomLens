@@ -7,8 +7,16 @@ export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  // Muhit o'zgaruvchilari sozlanmagan bo'lsa ilova yiqilmasin
+  const path = request.nextUrl.pathname;
+  const ochiq = OCHIQ_YOLLAR.some((p) => path.startsWith(p));
+
+  // Supabase kalitlari hali kiritilmagan bo'lsa ham bosh sahifa /kirish ga yo'naltirsin
   if (!url || !anon) {
+    if (!ochiq && !path.startsWith("/api")) {
+      const kirishUrl = request.nextUrl.clone();
+      kirishUrl.pathname = "/kirish";
+      return NextResponse.redirect(kirishUrl);
+    }
     return NextResponse.next();
   }
 
@@ -34,9 +42,6 @@ export async function proxy(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
-  const path = request.nextUrl.pathname;
-  const ochiq = OCHIQ_YOLLAR.some((p) => path.startsWith(p));
 
   if (!user && !ochiq && !path.startsWith("/api")) {
     const kirishUrl = request.nextUrl.clone();
