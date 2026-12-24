@@ -52,12 +52,16 @@ export default function BoshSahifa() {
     let bekor = false;
     (async () => {
       try {
-        const pr = await fetch("/api/profil");
+        const { from, to } = bugunOraligi();
+        const [pr, r] = await Promise.all([
+          fetch("/api/profil"),
+          fetch(`/api/ovqat?from=${from}&to=${to}`),
+        ]);
         if (pr.status === 401) {
           router.push("/kirish");
           return;
         }
-        const pd = await pr.json();
+        const [pd, d] = await Promise.all([pr.json(), r.json()]);
         if (bekor) return;
         if (!pd.profil || !pd.profil.rozilik_berilgan) {
           router.push("/profil");
@@ -65,15 +69,9 @@ export default function BoshSahifa() {
         }
         setProfil(pd.profil);
         if (pd.profil.til) setTil(pd.profil.til);
-
-        const { from, to } = bugunOraligi();
-        const r = await fetch(`/api/ovqat?from=${from}&to=${to}`);
-        const d = await r.json();
         if (!r.ok) throw new Error(d.xato);
-        if (!bekor) {
-          setYozuvlar(d.yozuvlar);
-          setXato("");
-        }
+        setYozuvlar(d.yozuvlar);
+        setXato("");
       } catch {
         if (!bekor) {
           setXato("Ma'lumotni yuklab bo'lmadi.");

@@ -31,22 +31,27 @@ export async function GET(request: Request) {
 
     if (error) throw error;
 
-    const yozuvlar = await Promise.all(
-      (data ?? []).map(async (y) => {
-        let imzolanganRasm: string | null = null;
-        if (y.rasm_url) {
-          const { data: signed } = await supabase.storage
-            .from(BUCKET)
-            .createSignedUrl(y.rasm_url, 3600);
-          imzolanganRasm = signed?.signedUrl ?? null;
+    const rasmYollari = (data ?? [])
+      .map((y) => y.rasm_url)
+      .filter((p): p is string => Boolean(p));
+
+    const imzoXarita = new Map<string, string>();
+    if (rasmYollari.length > 0) {
+      const { data: signedList } = await supabase.storage
+        .from(BUCKET)
+        .createSignedUrls(rasmYollari, 3600);
+      for (const item of signedList ?? []) {
+        if (item.path && item.signedUrl) {
+          imzoXarita.set(item.path, item.signedUrl);
         }
-        return {
-          ...y,
-          rasm_korinish: imzolanganRasm,
-          tarkib: y.ovqat_tarkibi ?? [],
-        };
-      }),
-    );
+      }
+    }
+
+    const yozuvlar = (data ?? []).map((y) => ({
+      ...y,
+      rasm_korinish: y.rasm_url ? (imzoXarita.get(y.rasm_url) ?? null) : null,
+      tarkib: y.ovqat_tarkibi ?? [],
+    }));
 
     return Response.json({ yozuvlar });
   } catch (e) {

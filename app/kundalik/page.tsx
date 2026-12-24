@@ -43,16 +43,18 @@ export default function KundalikSahifa() {
     let bekor = false;
     (async () => {
       try {
-        const pr = await fetch("/api/profil");
-        if (pr.ok) {
-          const pd = await pr.json();
-          if (!bekor && pd.profil?.kunlik_kaloriya) {
-            setNorma(pd.profil.kunlik_kaloriya);
-          }
-        }
         const { from, to } = kunOraligi(sana);
-        const r = await fetch(`/api/ovqat?from=${from}&to=${to}`);
-        const d = await r.json();
+        const [pr, r] = await Promise.all([
+          fetch("/api/profil"),
+          fetch(`/api/ovqat?from=${from}&to=${to}`),
+        ]);
+        const [pd, d] = await Promise.all([
+          pr.ok ? pr.json() : Promise.resolve(null),
+          r.json(),
+        ]);
+        if (!bekor && pd?.profil?.kunlik_kaloriya) {
+          setNorma(pd.profil.kunlik_kaloriya);
+        }
         if (!bekor) setYozuvlar(r.ok ? d.yozuvlar : []);
       } catch {
         if (!bekor) setYozuvlar([]);
