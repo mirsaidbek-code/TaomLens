@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaomLens — prototip</title>
+<style>
+:root{
+  --fon:#F7FAF5;--sirt:#FFFFFF;--matn:#1B2A22;--matn2:#5B6B62;
+  --asosiy:#2E7D4F;--asosiy-to:#256640;--urgu:#F2A33A;--xato:#C62828;--chegara:#DDE6DE;
+  --r1:12px;--r2:16px;--r3:24px;
+  --soya:0 1px 3px rgba(27,42,34,.08);
+  --sarlavha:Manrope,"Segoe UI",system-ui,sans-serif;--matnf:Inter,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--matnf);background:#E9EEE8;color:var(--matn);font-size:16px}
+.yuqori{padding:8px 12px;font-size:13px;color:var(--matn2);text-align:center;background:#fff;border-bottom:1px solid var(--chegara)}
+.demo{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;background:#fff;border-bottom:1px solid var(--chegara)}
+.demo button{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--chegara);background:var(--fon);cursor:pointer;color:var(--matn)}
+.demo button.on{background:var(--asosiy);color:#fff;border-color:var(--asosiy)}
+.sahna{display:flex;justify-content:center;padding:24px 8px}
+.ramka{width:390px;max-width:100%;height:780px;background:var(--fon);border-radius:32px;border:8px solid #1B2A22;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.ramka.keng{width:1280px;height:760px;border-radius:16px;border-width:4px}
+.ekran{flex:1;overflow-y:auto;padding:16px;display:none;flex-direction:column;gap:16px}
+.ekran.faol{display:flex}
+.ichki{width:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:16px;flex:1}
+.bosh{display:flex;justify-content:space-between;align-items:center}
+h1{font-family:var(--sarlavha);font-size:24px}
+h2{font-family:var(--sarlavha);font-size:18px}
+.kichik{font-size:14px;color:var(--matn2)}
+.karta{background:var(--sirt);border-radius:var(--r2);box-shadow:var(--soya);padding:16px;display:flex;flex-direction:column;gap:12px}
+.tugma{height:48px;border-radius:var(--r1);border:0;background:var(--asosiy);color:#fff;font:600 16px var(--matnf);cursor:pointer;width:100%}
+.tugma:active{background:var(--asosiy-to)}
+.tugma.ikki{background:#fff;color:var(--asosiy);border:1.5px solid var(--asosiy)}
+.tugma:disabled{opacity:.5;cursor:not-allowed}
+.havola{background:none;border:0;color:var(--asosiy);font:600 14px var(--matnf);cursor:pointer;padding:8px;text-align:center}
+label{font-size:14px;color:var(--matn2);display:flex;flex-direction:column;gap:4px}
+input,select{height:48px;border:1.5px solid var(--chegara);border-radius:var(--r1);padding:0 12px;font:16px var(--matnf);background:#fff;color:var(--matn)}
+input:focus,select:focus{outline:0;border-color:var(--asosiy)}
+input.xato{border-color:var(--xato)}
+.xato-matn{color:var(--xato);font-size:14px}
+.qator2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.katta{font:800 32px var(--sarlavha)}
+.raqamlar{display:flex;justify-content:space-between;text-align:center}
+.raqamlar div{flex:1}
+.progress{height:10px;background:var(--chegara);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--asosiy);border-radius:999px}
+.progress.oshdi i{background:var(--xato)}
+.ogoh{background:#FDECEC;color:var(--xato);border-radius:var(--r1);padding:10px 12px;font-size:14px;font-weight:600}
+.bjuqator{display:grid;grid-template-columns:70px 1fr 64px;align-items:center;gap:8px;font-size:14px}
+.bjuqator .progress{height:8px}
+.bjuqator.yog i{background:var(--urgu)}
+.satr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--chegara);cursor:pointer}
+.satr:first-child{border-top:0}
+.rasm{width:48px;height:48px;border-radius:50%;background:#E4EFE6;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.satr .mat{flex:1}
+.satr b{font-weight:600;display:block}
+.nav{display:flex;border-top:1px solid var(--chegara);background:#fff}
+.nav button{flex:1;background:none;border:0;padding:12px 0;font:600 13px var(--matnf);color:var(--matn2);cursor:pointer}
+.nav button.faol{color:var(--asosiy)}
+.bosh-bo{text-align:center;color:var(--matn2);padding:24px 8px;font-size:14px}
+.yuk{display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 0;color:var(--matn2)}
+.aylana{width:36px;height:36px;border:4px solid var(--chegara);border-top-color:var(--asosiy);border-radius:50%;animation:ayl 1s linear infinite}
+@keyframes ayl{to{transform:rotate(360deg)}}
+.rasmko{height:160px;border-radius:var(--r2);background:linear-gradient(135deg,#DDEBDD,#F5E7C8);display:flex;align-items:center;justify-content:center;font-size:64px}
+.kal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:14px}
+.kal span{padding:8px 0;border-radius:var(--r1);cursor:pointer}
+.kal .tan{background:var(--asosiy);color:#fff}
+.kal .osh{color:var(--xato);font-weight:700}
+.til{display:flex;gap:4px}
+.til button{border:1px solid var(--chegara);background:#fff;border-radius:8px;font:600 12px var(--matnf);padding:4px 8px;cursor:pointer;color:var(--matn2)}
+.til button.on{background:var(--asosiy);color:#fff;border-color:var(--asosiy)}
+.eslatma{font-size:13px;color:var(--matn2)}
+</style>
+</head>
+<body>
+<div class="yuqori">Prototip — chizma, mahsulot kodi emas. Rang va shriftlar DESIGN.md'dan.</div>
+<div class="demo">
+  <button class="on" data-olcham="tel">Telefon 390px</button>
+  <button data-olcham="keng">Kompyuter 1280px</button>
+  <span style="width:12px"></span>
+  <button data-holat="oddiy" class="on h">Holat: oddiy</button>
+  <button data-holat="bosh" class="h">Holat: bo'sh ro'yxat</button>
+  <button data-holat="oshdi" class="h">Holat: me'yor oshdi</button>
+  <button data-holat="xato" class="h">Holat: AI xato</button>
+</div>
+<div class="sahna"><div class="ramka" id="ramka">
+
+<!-- 1. Kirish -->
+<section class="ekran faol" id="kirish"><div class="ichki" style="justify-content:center">
+  <div class="bosh"><h1>TaomLens</h1><div class="til"><button class="on">UZ</button><button>RU</button><button>EN</button></div></div>
+  <p class="kichik">Ovqatni rasmga oling — kaloriya va BJU'ni biz hisoblaymiz.</p>
+  <button class="tugma ikki" onclick="go('profil')">Google bilan davom etish</button>
+  <label>Email<input type="email" id="em" placeholder="siz@pochta.uz"></label>
+  <label>Parol<input type="password" id="pw" placeholder="Parol"></label>
+  <div class="xato-matn" id="kxato" style="display:none">Email yoki parol noto'g'ri.</div>
+  <button class="tugma" onclick="kirish()">Kirish</button>
+  <button class="havola" onclick="go('profil')">Ro'yxatdan o'tish</button>
+  <p class="eslatma">Natija taxminiy. Bu tibbiy maslahat emas. Davom etib, rasm va ma'lumotlaringiz tahlil uchun Google AI'ga yuborilishiga rozilik berasiz.</p>
+</div></section>
+
+<!-- 2. Profil -->
+<section class="ekran" id="profil"><div class="ichki">
+  <div class="bosh"><h1>Profil</h1><div class="til"><button class="on">UZ</button><button>RU</button><button>EN</button></div></div>
+  <div class="karta">
+    <label>Ism<input value="Aziza"></label>
+    <div class="qator2"><label>Bo'y (sm)<input value="165"></label><label>Vazn (kg)<input value="72"></label></div>
+    <div class="qator2"><label>Yosh<input value="28"></label><label>Jins<select><option>Ayol</option><option>Erkak</option></select></label></div>
+    <label>Faollik<select><option>Kam harakat</option><option>O'rtacha</option><option>Faol</option></select></label>
+    <label>Maqsad<select><option>Ozish</option><option>Vaznni saqlash</option><option>Semirish</option></select></label>
+  </div>
+  <div class="karta"><h2>Kunlik norma</h2>
+    <div class="katta">1 750 kkal</div>
+    <div class="kichik">Oqsil 110 g · Yog' 58 g · Uglevod 200 g</div></div>
+  <button class="tugma" onclick="go('bosh')">Saqlash va davom etish</button>
+</div></section>
+
+<!-- 3. Bosh oyna -->
+<section class="ekran" id="bosh"><div class="ichki">
+  <div class="bosh"><div><h1>Bugun</h1><div class="kichik">23-dekabr</div></div><div class="til"><button class="on">UZ</button><button>RU</button><button>EN</button></div></div>
+  <div class="karta">
+    <div class="raqamlar">
+      <div><div class="kichik">Yeyilgan</div><div style="font:700 18px var(--sarlavha)" id="yeg">0</div></div>
+      <div><div class="kichik">Qolgan</div><div class="katta" id="qol">1 750</div></div>
+      <div><div class="kichik">Norma</div><div style="font:700 18px var(--sarlavha)">1 750</div></div>
+    </div>
+    <div class="progress" id="pr"><i style="width:0%"></i></div>
+    <div class="ogoh" id="ogoh" style="display:none"></div>
+  </div>
+  <div class="karta" id="bjuk"></div>
+  <div class="karta"><h2>Bugungi ovqatlar</h2><div id="royxat"></div></div>
+  <button class="tugma" onclick="go('qosh')">Ovqat qo'shish</button>
+</div></section>
+
+<!-- 4. Ovqat qo'shish -->
+<section class="ekran" id="qosh"><div class="ichki">
+  <div class="bosh"><button class="havola" onclick="go('bosh')">← Orqaga</button><h1>Ovqat qo'shish</h1><span style="width:60px"></span></div>
+  <div id="qosh-asos">
+    <div class="rasmko" id="rasmko">📷</div>
+    <p class="eslatma" style="margin:8px 0">Taom yaxshi yoritilgan va to'liq ko'rinsin.</p>
+    <div class="qator2" style="margin-bottom:12px"><button class="tugma ikki" onclick="tanla('📷')">Rasmga olish</button><button class="tugma ikki" onclick="tanla('🖼️')">Galereyadan</button></div>
+    <button class="tugma" id="tahbtn" disabled onclick="tahlil()">Tahlil qilish</button>
+    <button class="havola" style="width:100%" onclick="go('qolda')">Qo'lda kiritish</button>
+  </div>
+  <div class="yuk" id="yuk" style="display:none"><div class="aylana"></div>Taom tahlil qilinmoqda...</div>
+  <div id="qxato" style="display:none" class="karta">
+    <div class="xato-matn">AI hozir ishlamayapti. Keyinroq urinib ko'ring yoki ovqatni qo'lda kiriting.</div>
+    <button class="tugma" onclick="go('qolda')">Qo'lda kiritish</button>
+    <button class="tugma ikki" onclick="resetQosh()">Qayta urinish</button>
+  </div>
+</div></section>
+
+<!-- 5. Natija -->
+<section class="ekran" id="natija"><div class="ichki">
+  <div class="bosh"><button class="havola" onclick="go('bosh')">← Orqaga</button><h1>Natija</h1><span style="width:60px"></span></div>
+  <div class="rasmko" id="nrasm">🍛</div>
+  <div class="karta">
+    <label>Taom nomi<input id="nnom" value="Osh"></label>
+    <div class="qator2"><label>Gramm<input id="ngr" value="350" oninput="hisob()"></label><label>Vaqt<input value="13:15"></label></div>
+    <div class="raqamlar" style="margin-top:4px">
+      <div><div class="katta" id="nkal">520</div><div class="kichik">kkal</div></div>
+      <div><b id="no">18</b><div class="kichik">oqsil</div></div>
+      <div><b id="ny">24</b><div class="kichik">yog'</div></div>
+      <div><b id="nu">56</b><div class="kichik">uglevod</div></div>
+    </div>
+    <div class="eslatma">Natija taxminiy. Bu tibbiy maslahat emas.</div>
+  </div>
+  <button class="tugma" onclick="saqla()">Saqlash</button>
+  <button class="tugma ikki" onclick="go('bosh')">O'chirish</button>
+</div></section>
+
+<!-- 6. Qo'lda -->
+<section class="ekran" id="qolda"><div class="ichki">
+  <div class="bosh"><button class="havola" onclick="go('qosh')">← Orqaga</button><h1>Qo'lda kiritish</h1><span style="width:60px"></span></div>
+  <div class="karta">
+    <label>Taom nomi<input id="qn" placeholder="Masalan: Lag'mon"></label>
+    <div class="qator2"><label>Kaloriya<input id="qk" placeholder="kkal"></label><label>Vaqt<input value="19:30"></label></div>
+    <div class="qator2"><label>Oqsil (g)<input id="qo"></label><label>Yog' (g)<input id="qy"></label></div>
+    <label>Uglevod (g)<input id="qu"></label>
+  </div>
+  <button class="tugma" onclick="qoldaSaqla()">Saqlash</button>
+</div></section>
+
+<!-- 7. Kundalik -->
+<section class="ekran" id="kunlik"><div class="ichki">
+  <div class="bosh"><h1>Kundalik</h1><div class="til"><button class="on">UZ</button><button>RU</button><button>EN</button></div></div>
+  <div class="karta"><h2>Dekabr 2026</h2>
+    <div class="kal" id="kal"></div></div>
+  <div class="karta"><div class="bosh"><h2 id="ktar">22-dekabr</h2><b id="kjami">1 840 kkal</b></div>
+    <div class="ogoh" id="kogoh">Me'yordan 90 kkal oshgan</div>
+    <div id="kroy"></div></div>
+</div></section>
+
+<!-- 8. Sozlamalar -->
+<section class="ekran" id="sozlama"><div class="ichki">
+  <div class="bosh"><h1>Sozlamalar</h1></div>
+  <div class="karta">
+    <label>Ism<input value="Aziza"></label>
+    <div class="qator2"><label>Vazn (kg)<input value="72"></label><label>Maqsad<select><option>Ozish</option></select></label></div>
+    <label>Til<select><option>O'zbek</option><option>Русский</option><option>English</option></select></label>
+  </div>
+  <button class="tugma" onclick="go('bosh')">Saqlash</button>
+  <button class="tugma ikki" onclick="go('kirish')">Chiqish</button>
+</div></section>
+
+<div class="nav" id="nav" style="display:none">
+  <button class="faol" data-n="bosh" onclick="go('bosh')">Bugun</button>
+  <button data-n="kunlik" onclick="go('kunlik')">Kundalik</button>
+  <button data-n="sozlama" onclick="go('sozlama')">Profil</button>
+</div>
+</div></div>
+
+<script>
+var NORMA=1750;
+var royxat=[
+ {n:'Choy va non',e:'🍞',v:'08:20',k:210,o:6,y:5,u:36},
+ {n:'Osh',e:'🍛',v:'13:15',k:520,o:18,y:24,u:56},
+ {n:'Somsa',e:'🥟',v:'16:40',k:310,o:9,y:17,u:30},
+ {n:'Mevali salat',e:'🥗',v:'18:10',k:150,o:2,y:5,u:26}
+];
+var asos=royxat.slice(), holat='oddiy', tanlangan=false;
+function $(i){return document.getElementById(i)}
+function go(id){
+  document.querySelectorAll('.ekran').forEach(function(e){e.classList.remove('faol')});
+  $(id).classList.add('faol');
+  var navda=['bosh','kunlik','sozlama'].indexOf(id)>-1;
+  $('nav').style.display=navda?'flex':'none';
+  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('faol',b.dataset.n===id)});
+  if(id==='bosh')chiz(); if(id==='qosh')resetQosh();
+}
+function kirish(){
+  var e=$('em').value.trim(),p=$('pw').value;
+  if(!e||!p){$('em').classList.toggle('xato',!e);$('pw').classList.toggle('xato',!p);$('kxato').style.display='block';return}
+  go('bosh');
+}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function chiz(){
+  var r=holat==='bosh'?[]:royxat;
+  var j=r.reduce(function(s,x){return s+x.k},0),o=0,y=0,u=0;
+  r.forEach(function(x){o+=x.o;y+=x.y;u+=x.u});
+  var ext=holat==='oshdi'?500:0; j+=ext;
+  var qol=NORMA-j;
+  $('yeg').textContent=fmt(j);$('qol').textContent=fmt(Math.abs(qol));
+  $('qol').style.color=qol<0?'var(--xato)':'';
+  var pr=$('pr');pr.className='progress'+(qol<0?' oshdi':'');pr.firstElementChild.style.width=Math.min(100,j/NORMA*100)+'%';
+  var og=$('ogoh');og.style.display=qol<0?'block':'none';og.textContent='Me\u2019yordan '+fmt(-qol)+' kkal oshdi';
+  $('bjuk').innerHTML=['Oqsil|'+o+'|110|','Yog\'|'+y+'|58|yog','Uglevod|'+u+'|200|'].map(function(s){
+    var p=s.split('|');return '<div class="bjuqator '+p[3]+'"><span>'+p[0]+'</span><div class="progress"><i style="width:'+Math.min(100,p[1]/p[2]*100)+'%"></i></div><span>'+p[1]+'/'+p[2]+' g</span></div>'}).join('');
+  $('royxat').innerHTML=r.length?r.map(function(x,i){return '<div class="satr" onclick="ochish('+i+')"><div class="rasm">'+x.e+'</div><div class="mat"><b>'+x.n+'</b><span class="kichik">'+x.v+'</span></div><b>'+x.k+' kkal</b></div>'}).join(''):'<div class="bosh-bo">Hali ovqat qo\u2019shilmagan.<br>Birinchi ovqatni rasmga oling.</div>';
+}
+function ochish(i){var x=royxat[i];$('nnom').value=x.n;$('nrasm').textContent=x.e;$('ngr').value=300;base=x;hisob();go('natija')}
+var base={k:520,o:18,y:24,u:56};
+function hisob(){var f=(parseFloat($('ngr').value)||0)/350;
+  $('nkal').textContent=Math.round(base.k*f);$('no').textContent=Math.round(base.o*f);$('ny').textContent=Math.round(base.y*f);$('nu').textContent=Math.round(base.u*f)}
+function tanla(e){tanlangan=true;$('rasmko').textContent=e==='📷'?'🍛':'🥟';$('tahbtn').disabled=false}
+function resetQosh(){$('qosh-asos').style.display='block';$('yuk').style.display='none';$('qxato').style.display='none';tanlangan=false;$('tahbtn').disabled=true;$('rasmko').textContent='📷'}
+function tahlil(){
+  $('qosh-asos').style.display='none';$('yuk').style.display='flex';
+  setTimeout(function(){
+    $('yuk').style.display='none';
+    if(holat==='xato'){$('qxato').style.display='flex'}
+    else{base={k:520,o:18,y:24,u:56};$('nnom').value='Osh';$('ngr').value=350;$('nrasm').textContent='🍛';hisob();go('natija')}
+  },1500);
+}
+function saqla(){if(holat==='bosh')holat='oddiy';royxat.push({n:$('nnom').value||'Taom',e:'🍽️',v:'19:00',k:+$('nkal').textContent,o:+$('no').textContent,y:+$('ny').textContent,u:+$('nu').textContent});go('bosh')}
+function qoldaSaqla(){var k=+$('qk').value||0;if(holat==='bosh')holat='oddiy';royxat.push({n:$('qn').value||'Taom',e:'🍽️',v:'19:30',k:k,o:+$('qo').value||0,y:+$('qy').value||0,u:+$('qu').value||0});go('bosh')}
+// Kundalik
+var oshganKunlar=[20,22];
+function kalChiz(){var h='';for(var d=17;d<=23;d++){h+='<span class="'+(d===22?'tan':'')+' '+(oshganKunlar.indexOf(d)>-1?'osh':'')+'" onclick="kun('+d+')">'+d+'</span>'}$('kal').innerHTML=h}
+function kun(d){
+  document.querySelectorAll('.kal span').forEach(function(s){s.classList.toggle('tan',+s.textContent===d)});
+  $('ktar').textContent=d+'-dekabr';
+  var osh=oshganKunlar.indexOf(d)>-1;var j=osh?1840:(d===23?0:1620);
+  $('kjami').textContent=fmt(j)+' kkal';$('kogoh').style.display=osh?'block':'none';
+  $('kroy').innerHTML=royxat.slice(0,3).map(function(x){return '<div class="satr"><div class="rasm">'+x.e+'</div><div class="mat"><b>'+x.n+'</b><span class="kichik">'+x.v+'</span></div><b>'+x.k+' kkal</b></div>'}).join('');
+}
+kalChiz();kun(22);chiz();
+// Demo
+document.querySelectorAll('[data-olcham]').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('[data-olcham]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  $('ramka').classList.toggle('keng',b.dataset.olcham==='keng')}});
+document.querySelectorAll('.h').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.h').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  holat=b.dataset.holat;chiz()}});
+document.querySelectorAll('.til button').forEach(function(b){b.onclick=function(){
+  b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});
+</script>
+</body>
+</html>

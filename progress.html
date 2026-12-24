@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaomLens — progress</title>
+<style>
+  :root{--ink:#17223B;--paper:#F7F5EF;--soft:#5A6478;--line:#E2DCCF;--card:#fff;--accent:#C85A17;--ok:#1F7A4D;--okbg:#E4F2EA}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  main{max-width:960px;margin:0 auto;padding:48px 24px 64px}
+  .eyebrow{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+  h1{font-size:34px;line-height:1.15;margin:0}
+  .holat{color:var(--soft);margin:8px 0 0;font-size:18px}
+  .hero{display:flex;gap:32px;align-items:center;margin:32px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .ring{flex:none;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) 320.40000000000003deg,var(--line) 0)}
+  .ring div{width:104px;height:104px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;font-weight:800}
+  .hero-son{font-size:20px;margin:0}
+  .hero-son b{font-size:28px}
+  .hero p.kichik{color:var(--soft);margin:6px 0 0}
+  h2{font-size:20px;margin:0 0 12px}
+  .grid{display:grid;gap:16px}
+  .sprint{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .sprint.joriy{border:2px solid var(--accent)}
+  .sprint summary{list-style:none;cursor:pointer}
+  .sprint summary::-webkit-details-marker{display:none}
+  .sp-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .sp-nom{font-weight:700;font-size:18px}
+  .sp-maqsad{color:var(--soft);margin:6px 0 0}
+  .sp-son{color:var(--soft);margin:6px 0 0;font-size:14px}
+  .bar{height:10px;background:var(--line);border-radius:99px;margin-top:14px;overflow:hidden}
+  .fill{height:100%;background:var(--accent);border-radius:99px}
+  .tugadi .fill{background:var(--ok)}
+  .pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}
+  .pill.tugadi{background:var(--okbg);color:var(--ok)}
+  .pill.joriy{background:var(--accent);color:#fff}
+  .tasks{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--line)}
+  .tasks li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .tasks li.ok span:last-child{color:var(--soft);text-decoration:line-through}
+  .box{flex:none;width:22px;height:22px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:14px;color:#fff}
+  .tasks li.ok .box{background:var(--ok);border-color:var(--ok)}
+  .bosh{color:var(--soft)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:16px}
+  .panel p{margin:0}
+  .log{list-style:none;padding:0;margin:0}
+  .log li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+  .log li:last-child{border-bottom:none}
+  .log-s{flex:none;font-weight:700;color:var(--accent)}
+  code{background:#F1EDE4;padding:1px 6px;border-radius:5px;font-size:.92em}
+  footer{color:var(--soft);font-size:13px;margin-top:40px}
+  @media (max-width:600px){.hero{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Loyiha progressi</p>
+  <h1>TaomLens</h1>
+  <p class="holat">Hozir: SPRINT 5 — integratsiya</p>
+
+  <div class="hero">
+    <div class="ring" role="img" aria-label="89 foiz bajarildi"><div>89%</div></div>
+    <div>
+      <p class="hero-son"><b>32</b> / 36 task bajarildi</p>
+      <p class="kichik">4 / 6 sprint yakunlangan</p>
+    </div>
+  </div>
+
+  <h2>Sprintlar</h2>
+  <div class="grid">
+      <details class="sprint tugadi">
+        <summary>
+          <div class="sp-top">
+            <span class="sp-nom">SPRINT 1 — kesim</span>
+            <span class="pill tugadi">Tugadi</span>
+          </div>
+          <p class="sp-maqsad">Ovqat rasmini yuklab, AI natijasini ko'rish va saqlashni boshidan oxirigacha bitta vertikal kesimda ishlatib ko'rish.</p>
+          <div class="bar"><div class="fill" style="width:100%"></div></div>
+          <p class="sp-son">7 / 7 task · 100%</p>
+        </summary>
+        <ul class="tasks"><li class="ok"><span class="box">✓</span><span>Next.js (TypeScript, Tailwind) loyiha skeleti va lokal <code>npm run dev</code> bilan ishga tushishi</span></li><li class="ok"><span class="box">✓</span><span>Supabase loyihasi ulanishi va <code>ovqat_yozuvlari</code> jadvali (minimal maydonlar: nomi, kaloriya, oqsil, yog', uglevod, vaqt)</span></li><li class="ok"><span class="box">✓</span><span>Rasm yuklash sahifasi: rasm tanlanadi (kameradan yoki galereyadan) va ko'rinadi</span></li><li class="ok"><span class="box">✓</span><span>Rasm tahlili API yo'li: <code>POST /api/tahlil</code> — rasmni Gemini'ga yuboradi va taom, gramm, kaloriya, BJU qaytaradi</span></li><li class="ok"><span class="box">✓</span><span>Natija ekrani va &quot;Saqlash&quot; tugmasi: natija bazaga yoziladi, bugungi ro'yxatda ko'rinadi</span></li><li class="ok"><span class="box">✓</span><span>Gemini bepul tarifi shartlari va limitini o'qib, maxfiylik xavfi va 100 foydalanuvchi hisobini <code>DECISIONS.md</code>ga yozish</span></li><li class="ok"><span class="box">✓</span><span><code>ovqat_yozuvlari</code>da <code>user_id</code> ustuni (hozircha bo'sh) — S3'da eski yozuvlar egasiz qolmasligi uchun</span></li></ul>
+      </details>
+      <details class="sprint tugadi">
+        <summary>
+          <div class="sp-top">
+            <span class="sp-nom">SPRINT 2 — xotira</span>
+            <span class="pill tugadi">Tugadi</span>
+          </div>
+          <p class="sp-maqsad">Ma'lumot modeli to'lsin va mahsulot ovqat tarixini jiddiy eslab qolsin.</p>
+          <div class="bar"><div class="fill" style="width:100%"></div></div>
+          <p class="sp-son">5 / 5 task · 100%</p>
+        </summary>
+        <ul class="tasks"><li class="ok"><span class="box">✓</span><span><code>profillar</code> jadvali: bo'y, vazn, yosh, jins, faollik, maqsad, kunlik norma (migratsiya bilan)</span></li><li class="ok"><span class="box">✓</span><span><code>ovqat_tarkibi</code> jadvali: ovqat ichidagi mahsulotlar va gramm, <code>ovqat_yozuvlari</code>ga bog'langan; S1 yozuvlari omon qoladi</span></li><li class="ok"><span class="box">✓</span><span>Ovqat rasmlarini Supabase Storage'ga saqlash va ro'yxatda ko'rsatish</span></li><li class="ok"><span class="box">✓</span><span>Kundalik ro'yxati sana bo'yicha: kalendar orqali oldingi kunni tanlash</span></li><li class="ok"><span class="box">✓</span><span>Bugungi yeyilgan jami kaloriya va BJU yig'indisi ko'rsatiladi</span></li></ul>
+      </details>
+      <details class="sprint tugadi">
+        <summary>
+          <div class="sp-top">
+            <span class="sp-nom">SPRINT 3 — auth</span>
+            <span class="pill tugadi">Tugadi</span>
+          </div>
+          <p class="sp-maqsad">Foydalanuvchi kirsin, profilini to'ldirsin va faqat o'z ma'lumotini ko'rsin.</p>
+          <div class="bar"><div class="fill" style="width:100%"></div></div>
+          <p class="sp-son">7 / 7 task · 100%</p>
+        </summary>
+        <ul class="tasks"><li class="ok"><span class="box">✓</span><span>Kirish sahifasi: Google orqali va Email + parol bilan (Supabase Auth)</span></li><li class="ok"><span class="box">✓</span><span>Sessiya saqlanishi: sahifa yangilansa ham foydalanuvchi tizimda qoladi</span></li><li class="ok"><span class="box">✓</span><span>Profil (onboarding) formasi: ism, rasm, bo'y, vazn, yosh, jins, faollik, maqsad</span></li><li class="ok"><span class="box">✓</span><span>Kunlik kaloriya va BJU normasini hisoblash (Mifflin-St Jeor) va asosiy oynada ko'rsatish</span></li><li class="ok"><span class="box">✓</span><span>Xavfsiz norma qoidalari: ayollar 1200, erkaklar 1500 kkal dan past emas; 18 yoshgacha ozish normasi yo'q</span></li><li class="ok"><span class="box">✓</span><span>Rozilik oynasi: rasm va tana ma'lumotlari Google AI'ga yuborilishiga rozilik, qisqa maxfiylik eslatmasi</span></li><li class="ok"><span class="box">✓</span><span>Himoyalangan sahifalar va ma'lumot himoyasi (RLS): har foydalanuvchi faqat o'z ovqatlari va rasmlarini ko'radi</span></li></ul>
+      </details>
+      <details class="sprint tugadi">
+        <summary>
+          <div class="sp-top">
+            <span class="sp-nom">SPRINT 4 — chuqurlik</span>
+            <span class="pill tugadi">Tugadi</span>
+          </div>
+          <p class="sp-maqsad">Tahrirlash, me'yor nazorati va chegaraviy holatlar real hayotda to'g'ri ishlasin.</p>
+          <div class="bar"><div class="fill" style="width:100%"></div></div>
+          <p class="sp-son">6 / 6 task · 100%</p>
+        </summary>
+        <ul class="tasks"><li class="ok"><span class="box">✓</span><span>AI natijasini tahrirlash: taom nomi, gramm va kaloriya qo'lda o'zgartiriladi, BJU qayta hisoblanadi</span></li><li class="ok"><span class="box">✓</span><span>Saqlangan ovqatni tahrirlash va o'chirish</span></li><li class="ok"><span class="box">✓</span><span>Me'yor nazorati: yeyilgan va qolgan kaloriya, oshganda qizil ogohlantirish va oshgan miqdor</span></li><li class="ok"><span class="box">✓</span><span>Qo'lda ovqat kiritish: nomi, kaloriya va BJU (AI ishlamaganda zaxira)</span></li><li class="ok"><span class="box">✓</span><span>Chegaraviy holatlar: taom topilmadi, xira rasm, rasm bo'lmagan fayl, juda katta fayl</span></li><li class="ok"><span class="box">✓</span><span>Uch tilli interfeys (Uz/Ru/En) va tibbiy ogohlantirish matni</span></li></ul>
+      </details>
+      <details class="sprint joriy" open>
+        <summary>
+          <div class="sp-top">
+            <span class="sp-nom">SPRINT 5 — integratsiya</span>
+            <span class="pill joriy">Hozirgi</span>
+          </div>
+          <p class="sp-maqsad">Gemini API bilan aloqa ishonchli bo'lsin va AI o'zbek taomlarini yetarli aniq tanisin.</p>
+          <div class="bar"><div class="fill" style="width:80%"></div></div>
+          <p class="sp-son">4 / 5 task · 80%</p>
+        </summary>
+        <ul class="tasks"><li class="ok"><span class="box">✓</span><span>Gemini kaliti faqat serverda (<code>.env</code>), brauzerga chiqmaydi</span></li><li class="ok"><span class="box">✓</span><span>Xatolik va vaqt tugashida qayta urinish va tushunarli xabar + qo'lda kiritishga yo'naltirish</span></li><li class="ok"><span class="box">✓</span><span>O'zbek taomlariga moslangan prompt (osh, somsa, manti, lag'mon, shashlik) va JSON formatda javob</span></li><li class="ok"><span class="box">✓</span><span>Rasm hajmini kichraytirib yuborish (tezlik va tarif limitini tejash)</span></li><li class=""><span class="box"></span><span>15-20 ta haqiqiy taom rasmida sinov: aniqlik natijalari yozib qo'yiladi</span></li></ul>
+      </details>
+      <details class="sprint jarayonda">
+        <summary>
+          <div class="sp-top">
+            <span class="sp-nom">SPRINT 6 — ishga tushirish</span>
+            <span class="pill jarayonda">Jarayonda</span>
+          </div>
+          <p class="sp-maqsad">Real foydalanuvchilar sayt orqali bemalol foydalana olsin.</p>
+          <div class="bar"><div class="fill" style="width:50%"></div></div>
+          <p class="sp-son">3 / 6 task · 50%</p>
+        </summary>
+        <ul class="tasks"><li class=""><span class="box"></span><span>Vercel'ga chiqarish va domen ulash</span></li><li class="ok"><span class="box">✓</span><span>Xatolar monitoringi (jonli saytdagi xatolarni ko'rish usuli)</span></li><li class=""><span class="box"></span><span>Supabase ma'lumotlar zaxira nusxasi</span></li><li class="ok"><span class="box">✓</span><span>Maxfiylik siyosati va foydalanish shartlari sahifasi</span></li><li class="ok"><span class="box">✓</span><span>Analitika: kunlik faol foydalanuvchilar va kuniga rasm olganlar soni (muvaffaqiyat mezoni shu)</span></li><li class=""><span class="box"></span><span>Birinchi 10 ta foydalanuvchini qabul qilish (tanishlar, Telegram, Instagram) va fikr yig'ish</span></li></ul>
+      </details></div>
+  <section class="panel"><h2>Keyingi qadam</h2><p>Keyingi: .env.local ga Supabase va Gemini kalitlarini kiritib, 15-20 ta haqiqiy taom rasmida sinov o'tkazing; keyin S6 (Vercel deploy).</p></section>
+  <section class="panel"><h2>Oxirgi hisobotlar</h2><ul class="log"><li><span class="log-s">S6</span>2026-12-24: Maxfiylik siyosati sahifasi (3 tilda), DAU/rasm analitikasi, xatolar monitoringi va DEPLOY.md qo'shildi (app/maxfiylik/page.tsx, app/error.tsx, app/api/xato/route.ts, supabase/migrations/003_analitika_va_xatolar.sql, DEPLOY.md)</li><li><span class="log-s">S5</span>2026-12-24: Gemini 2.5 Flash server-only integratsiya, qayta urinish, o'zbek taomlari prompti va 3 tilli strukturalangan JSON javob sozlandi (lib/gemini.ts, app/api/tahlil/route.ts)</li><li><span class="log-s">S4</span>2026-12-24: AI natijasini porsiya/gramm bo'yicha tahrirlash, saqlangan ovqatni tahrirlash/o'chirish, qo'lda kiritish, me'yor ogohlantirishi va Uz/Ru/En 3 til qo'shildi (app/qoshish/page.tsx, app/qolda/page.tsx, components/OvqatTahrirModal.tsx, lib/til.ts)</li><li><span class="log-s">S3</span>2026-12-24: Supabase Auth (@supabase/ssr), proxy himoya, profil onboarding, xavfsiz Mifflin-St Jeor norma va RLS siyosatlari qo'shildi (proxy.ts, app/kirish/page.tsx, app/profil/page.tsx, lib/norma.ts, app/api/profil/route.ts)</li><li><span class="log-s">S2</span>2026-12-24: To'liq DB migratsiyasi, shaxsiy Storage ombori, kundalik sana tanlash va BJU yig'indisi qo'shildi (supabase/migrations/002_profillar_va_tarkib.sql, app/api/ovqat/route.ts, app/kundalik/page.tsx)</li><li><span class="log-s">S1</span>2026-12-23: Next.js skeleti, Supabase jadvali, Gemini rasm tahlili va bosh sahifa qurildi, build tekshirildi (app/page.tsx, app/api/tahlil/route.ts, app/api/ovqat/route.ts, lib/gemini.ts, supabase/migrations/001_ovqat_yozuvlari.sql)</li></ul></section>
+
+  <footer>Bu sahifa sprints/ fayllaridan avtomatik yasaladi — qo'lda tahrirlamang. projectbuilder plugin</footer>
+</main>
+</body>
+</html>
