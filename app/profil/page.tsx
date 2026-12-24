@@ -143,7 +143,7 @@ export default function ProfilSahifa() {
               <input
                 value={ism}
                 onChange={(e) => setIsm(e.target.value)}
-                className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+                className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
               />
             </label>
 
@@ -157,7 +157,7 @@ export default function ProfilSahifa() {
                   required
                   value={boySm}
                   onChange={(e) => setBoySm(e.target.value)}
-                  className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+                  className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
                 />
               </label>
               <label className="flex flex-col gap-1 text-sm text-matn-ikkinchi">
@@ -170,7 +170,7 @@ export default function ProfilSahifa() {
                   required
                   value={vaznKg}
                   onChange={(e) => setVaznKg(e.target.value)}
-                  className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+                  className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
                 />
               </label>
             </div>
@@ -185,7 +185,7 @@ export default function ProfilSahifa() {
                   required
                   value={yosh}
                   onChange={(e) => setYosh(e.target.value)}
-                  className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+                  className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
                 />
               </label>
               <label className="flex flex-col gap-1 text-sm text-matn-ikkinchi">
@@ -193,7 +193,7 @@ export default function ProfilSahifa() {
                 <select
                   value={jins}
                   onChange={(e) => setJins(e.target.value as Jins)}
-                  className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+                  className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
                 >
                   <option value="ayol">{t.ayol}</option>
                   <option value="erkak">{t.erkak}</option>
@@ -206,7 +206,7 @@ export default function ProfilSahifa() {
               <select
                 value={faollik}
                 onChange={(e) => setFaollik(e.target.value as Faollik)}
-                className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+                className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
               >
                 <option value="kam">{t.faollikKam}</option>
                 <option value="yengil">{t.faollikYengil}</option>
@@ -221,7 +221,7 @@ export default function ProfilSahifa() {
               <select
                 value={maqsad}
                 onChange={(e) => setMaqsad(e.target.value as Maqsad)}
-                className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+                className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
               >
                 <option value="ozish">{t.maqsadOzish}</option>
                 <option value="saqlash">{t.maqsadSaqlash}</option>
@@ -234,7 +234,7 @@ export default function ProfilSahifa() {
               <select
                 value={til}
                 onChange={(e) => setTil(e.target.value as Til)}
-                className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+                className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
               >
                 <option value="uz">O&apos;zbek (lotin)</option>
                 <option value="ru">Русский</option>
@@ -255,7 +255,7 @@ export default function ProfilSahifa() {
               {t.uglevod} {hisob.uglevod} {t.gramm}
             </p>
             {hisob.yoshOgohlantirish && (
-              <p className="text-xs text-xato bg-[#fdecec] rounded-kichik p-2.5">
+              <p className="text-xs text-xato bg-xato-fon rounded-kichik p-2.5">
                 {t.yoshOgoh}
               </p>
             )}
@@ -294,7 +294,7 @@ export default function ProfilSahifa() {
           <button
             type="button"
             onClick={chiqish}
-            className="h-12 rounded-kichik border-[1.5px] border-chegara text-matn-ikkinchi font-semibold bg-white"
+            className="h-12 rounded-kichik border-[1.5px] border-chegara text-matn-ikkinchi font-semibold bg-sirt"
           >
             {t.chiqish}
           </button>

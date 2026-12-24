@@ -147,7 +147,7 @@ export default function BoshSahifa() {
           </div>
 
           {oshdi && (
-            <div className="bg-[#fdecec] text-xato text-sm font-semibold rounded-kichik px-3 py-2">
+            <div className="bg-xato-fon text-xato text-sm font-semibold rounded-kichik px-3 py-2">
               {t.oshdi}: +{Math.abs(qolgan)} {t.kkal}
             </div>
           )}
@@ -213,7 +213,7 @@ export default function BoshSahifa() {
                       className="h-12 w-12 rounded-full object-cover flex-none"
                     />
                   ) : (
-                    <div className="h-12 w-12 rounded-full bg-[#e4efe6] flex items-center justify-center text-xl flex-none">
+                    <div className="h-12 w-12 rounded-full bg-rasm-fon flex items-center justify-center text-xl flex-none">
                       🍽️
                     </div>
                   )}

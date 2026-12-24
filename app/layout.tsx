@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
+import { MavzuProvider } from "@/components/MavzuProvider";
 import { TilProvider } from "@/components/TilProvider";
 import "./globals.css";
 
@@ -19,11 +20,22 @@ export const metadata: Metadata = {
     "Ovqatni rasmga oling — kaloriya va BJU'ni AI hisoblab beradi.",
 };
 
+const MAVZU_SKRIPT = `(function(){try{var s=localStorage.getItem('taomlens_mavzu');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="uz" className={`${inter.variable} ${manrope.variable} h-full`}>
+    <html
+      lang="uz"
+      suppressHydrationWarning
+      className={`${inter.variable} ${manrope.variable} h-full`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MAVZU_SKRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
-        <TilProvider>{children}</TilProvider>
+        <MavzuProvider>
+          <TilProvider>{children}</TilProvider>
+        </MavzuProvider>
       </body>
     </html>
   );

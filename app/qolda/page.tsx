@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useTil } from "@/components/TilProvider";
+import { MavzuTugma } from "@/components/MavzuProvider";
 
 export default function QoldaSahifa() {
   const { til, t } = useTil();
@@ -84,7 +85,7 @@ export default function QoldaSahifa() {
           ← {t.orqaga}
         </Link>
         <h1 className="font-sarlavha text-xl font-bold">{t.qoldaKiritish}</h1>
-        <span className="w-14" />
+        <MavzuTugma />
       </header>
 
       <form
@@ -99,7 +100,7 @@ export default function QoldaSahifa() {
               value={nomi}
               onChange={(e) => setNomi(e.target.value)}
               placeholder="Osh"
-              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
             />
           </label>
           <label className="flex flex-col gap-1 text-sm text-matn-ikkinchi">
@@ -109,7 +110,7 @@ export default function QoldaSahifa() {
               min={1}
               value={gramm}
               onChange={(e) => setGramm(e.target.value)}
-              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
             />
           </label>
         </div>
@@ -118,7 +119,7 @@ export default function QoldaSahifa() {
           type="button"
           onClick={aiHisobla}
           disabled={hisobJarayon || !nomi.trim() || !gramm}
-          className="h-12 rounded-kichik border-[1.5px] border-asosiy text-asosiy font-semibold bg-white disabled:opacity-50"
+          className="h-12 rounded-kichik border-[1.5px] border-asosiy text-asosiy font-semibold bg-sirt disabled:opacity-50"
         >
           {hisobJarayon ? t.hisoblanmoqda : t.aiHisoblash}
         </button>
@@ -131,7 +132,7 @@ export default function QoldaSahifa() {
             required
             value={kaloriya}
             onChange={(e) => setKaloriya(e.target.value)}
-            className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+            className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
           />
         </label>
 
@@ -143,7 +144,7 @@ export default function QoldaSahifa() {
               min={0}
               value={oqsil}
               onChange={(e) => setOqsil(e.target.value)}
-              className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-white text-sm"
+              className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt text-sm"
             />
           </label>
           <label className="flex flex-col gap-1 text-xs text-matn-ikkinchi">
@@ -153,7 +154,7 @@ export default function QoldaSahifa() {
               min={0}
               value={yog}
               onChange={(e) => setYog(e.target.value)}
-              className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-white text-sm"
+              className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt text-sm"
             />
           </label>
           <label className="flex flex-col gap-1 text-xs text-matn-ikkinchi">
@@ -163,7 +164,7 @@ export default function QoldaSahifa() {
               min={0}
               value={uglevod}
               onChange={(e) => setUglevod(e.target.value)}
-              className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-white text-sm"
+              className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt text-sm"
             />
           </label>
         </div>

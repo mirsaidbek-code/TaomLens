@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { LUGAT, type Lugat, type Til } from "@/lib/til";
+import { MavzuTugma } from "./MavzuProvider";
 
 type TilKontekst = {
   til: Til;
@@ -62,21 +63,24 @@ export function TilAlmashtirgich() {
   const { til, setTil } = useTil();
   const tillar: Til[] = ["uz", "ru", "en"];
   return (
-    <div className="flex gap-1" role="group" aria-label="Til">
-      {tillar.map((k) => (
-        <button
-          key={k}
-          type="button"
-          onClick={() => setTil(k)}
-          className={`px-2 py-1 rounded-lg text-xs font-semibold border transition-colors ${
-            til === k
-              ? "bg-asosiy text-white border-asosiy"
-              : "bg-sirt text-matn-ikkinchi border-chegara"
-          }`}
-        >
-          {k.toUpperCase()}
-        </button>
-      ))}
+    <div className="flex items-center gap-1.5">
+      <MavzuTugma />
+      <div className="flex gap-1" role="group" aria-label="Til">
+        {tillar.map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setTil(k)}
+            className={`px-2 py-1 rounded-lg text-xs font-semibold border transition-colors ${
+              til === k
+                ? "bg-asosiy text-white border-asosiy"
+                : "bg-sirt text-matn-ikkinchi border-chegara"
+            }`}
+          >
+            {k.toUpperCase()}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

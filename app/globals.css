@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Dizayn tokenlari — DESIGN.md */
+/* Dizayn tokenlari — DESIGN.md (Yorug' va Qorong'i mavzu) */
 :root {
   --fon: #f7faf5;
   --sirt: #ffffff;
@@ -11,7 +11,26 @@
   --urgu: #f2a33a;
   --muvaffaqiyat: #2e7d4f;
   --xato: #c62828;
+  --xato-fon: #fdecec;
+  --rasm-fon: #e4efe6;
   --chegara: #dde6de;
+  color-scheme: light;
+}
+
+html.dark {
+  --fon: #0f1713;
+  --sirt: #17231d;
+  --matn: #edf4ef;
+  --matn-ikkinchi: #9fb2a7;
+  --asosiy: #3fa066;
+  --asosiy-to: #338754;
+  --urgu: #f5b352;
+  --muvaffaqiyat: #3fa066;
+  --xato: #ef5350;
+  --xato-fon: #331919;
+  --rasm-fon: #1f3128;
+  --chegara: #26382f;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -23,6 +42,8 @@
   --color-asosiy-to: var(--asosiy-to);
   --color-urgu: var(--urgu);
   --color-xato: var(--xato);
+  --color-xato-fon: var(--xato-fon);
+  --color-rasm-fon: var(--rasm-fon);
   --color-chegara: var(--chegara);
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-sarlavha: var(--font-manrope), system-ui, sans-serif;
@@ -35,4 +56,5 @@ body {
   background: var(--fon);
   color: var(--matn);
   font-family: var(--font-sans);
+  transition: background-color 150ms ease, color 150ms ease;
 }

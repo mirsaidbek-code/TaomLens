@@ -92,7 +92,7 @@ export default function KirishSahifa() {
           type="button"
           onClick={googleKirish}
           disabled={jarayon}
-          className="h-12 rounded-kichik border-[1.5px] border-asosiy text-asosiy font-semibold bg-white disabled:opacity-50"
+          className="h-12 rounded-kichik border-[1.5px] border-asosiy text-asosiy font-semibold bg-sirt disabled:opacity-50"
         >
           {t.googleKirish}
         </button>
@@ -106,7 +106,7 @@ export default function KirishSahifa() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="siz@pochta.uz"
-              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
             />
           </label>
 
@@ -119,7 +119,7 @@ export default function KirishSahifa() {
               value={parol}
               onChange={(e) => setParol(e.target.value)}
               placeholder="••••••"
-              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
             />
           </label>
 
@@ -151,7 +151,7 @@ export default function KirishSahifa() {
       <p className="text-xs text-matn-ikkinchi leading-relaxed">
         {t.taxminiyOgoh} {t.rozilikMatn}{" "}
         <Link href="/maxfiylik" className="text-asosiy underline">
-          Maxfiylik siyosati
+          {t.maxfiylikSiyosati}
         </Link>
       </p>
     </main>

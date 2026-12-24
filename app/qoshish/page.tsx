@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { TahlilNatija } from "@/lib/gemini";
 import { useTil } from "@/components/TilProvider";
+import { MavzuTugma } from "@/components/MavzuProvider";
 
 async function kichraytir(fayl: File, maks = 1024): Promise<File> {
   const bitmap = await createImageBitmap(fayl);
@@ -151,10 +152,10 @@ export default function QoshishSahifa() {
           ← {t.orqaga}
         </Link>
         <h1 className="font-sarlavha text-xl font-bold">{t.ovqatQoshish}</h1>
-        <span className="w-14" />
+        <MavzuTugma />
       </header>
 
-      <div className="h-44 rounded-orta bg-[#e4efe6] overflow-hidden flex items-center justify-center text-5xl">
+      <div className="h-44 rounded-orta bg-rasm-fon overflow-hidden flex items-center justify-center text-5xl">
         {korinish ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -191,14 +192,14 @@ export default function QoshishSahifa() {
             <button
               type="button"
               onClick={() => kameraRef.current?.click()}
-              className="h-12 rounded-kichik border-[1.5px] border-asosiy text-asosiy font-semibold bg-white text-sm"
+              className="h-12 rounded-kichik border-[1.5px] border-asosiy text-asosiy font-semibold bg-sirt text-sm"
             >
               {t.rasmOlish}
             </button>
             <button
               type="button"
               onClick={() => galereyaRef.current?.click()}
-              className="h-12 rounded-kichik border-[1.5px] border-asosiy text-asosiy font-semibold bg-white text-sm"
+              className="h-12 rounded-kichik border-[1.5px] border-asosiy text-asosiy font-semibold bg-sirt text-sm"
             >
               {t.rasmTanlash}
             </button>
@@ -214,7 +215,7 @@ export default function QoshishSahifa() {
           </button>
 
           {xato && (
-            <div className="bg-[#fdecec] rounded-kichik p-3 flex flex-col gap-2">
+            <div className="bg-xato-fon rounded-kichik p-3 flex flex-col gap-2">
               <p className="text-sm text-xato">{xato}</p>
               <Link
                 href="/qolda"
@@ -235,7 +236,7 @@ export default function QoshishSahifa() {
       ) : (
         <section className="bg-sirt rounded-orta p-4 shadow-[0_1px_3px_rgba(27,42,34,.08)] flex flex-col gap-3">
           {topilmadi && (
-            <p className="text-sm text-xato bg-[#fdecec] rounded-kichik p-2.5">
+            <p className="text-sm text-xato bg-xato-fon rounded-kichik p-2.5">
               {t.taomTopilmadi}
             </p>
           )}
@@ -245,7 +246,7 @@ export default function QoshishSahifa() {
             <input
               value={nomi}
               onChange={(e) => setNomi(e.target.value)}
-              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
             />
           </label>
 
@@ -272,7 +273,7 @@ export default function QoshishSahifa() {
                 min={0}
                 value={gramm}
                 onChange={(e) => grammOzgardi(e.target.value)}
-                className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+                className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
               />
             </label>
             <label className="flex flex-col gap-1 text-sm text-matn-ikkinchi">
@@ -282,7 +283,7 @@ export default function QoshishSahifa() {
                 min={0}
                 value={kaloriya}
                 onChange={(e) => setKaloriya(e.target.value)}
-                className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white focus:outline-none focus:border-asosiy"
+                className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
               />
             </label>
           </div>
@@ -295,7 +296,7 @@ export default function QoshishSahifa() {
                 min={0}
                 value={oqsil}
                 onChange={(e) => setOqsil(e.target.value)}
-                className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-white text-sm"
+                className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt text-sm"
               />
             </label>
             <label className="flex flex-col gap-1 text-xs text-matn-ikkinchi">
@@ -305,7 +306,7 @@ export default function QoshishSahifa() {
                 min={0}
                 value={yog}
                 onChange={(e) => setYog(e.target.value)}
-                className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-white text-sm"
+                className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt text-sm"
               />
             </label>
             <label className="flex flex-col gap-1 text-xs text-matn-ikkinchi">
@@ -315,7 +316,7 @@ export default function QoshishSahifa() {
                 min={0}
                 value={uglevod}
                 onChange={(e) => setUglevod(e.target.value)}
-                className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-white text-sm"
+                className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt text-sm"
               />
             </label>
           </div>
@@ -354,7 +355,7 @@ export default function QoshishSahifa() {
           <button
             type="button"
             onClick={() => setAsos(null)}
-            className="h-12 rounded-kichik border-[1.5px] border-chegara text-matn-ikkinchi font-semibold bg-white"
+            className="h-12 rounded-kichik border-[1.5px] border-chegara text-matn-ikkinchi font-semibold bg-sirt"
           >
             {t.qaytaUrinish}
           </button>

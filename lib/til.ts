@@ -70,6 +70,7 @@ export type Lugat = {
   sanaTanlang: string;
   aiHisoblash: string;
   hisoblanmoqda: string;
+  maxfiylikSiyosati: string;
 };
 
 export const LUGAT: Record<Til, Lugat> = {
@@ -147,6 +148,7 @@ export const LUGAT: Record<Til, Lugat> = {
     sanaTanlang: "Sanani tanlang",
     aiHisoblash: "Kaloriyani hisoblash (AI)",
     hisoblanmoqda: "Hisoblanmoqda...",
+    maxfiylikSiyosati: "Maxfiylik siyosati",
   },
   ru: {
     shior: "Сфотографируйте еду — ИИ посчитает калории и БЖУ.",
@@ -222,6 +224,7 @@ export const LUGAT: Record<Til, Lugat> = {
     sanaTanlang: "Выберите дату",
     aiHisoblash: "Рассчитать калории (ИИ)",
     hisoblanmoqda: "Расчёт...",
+    maxfiylikSiyosati: "Политика конфиденциальности",
   },
   en: {
     shior: "Snap a photo of your meal — AI calculates calories and macros.",
@@ -297,5 +300,6 @@ export const LUGAT: Record<Til, Lugat> = {
     sanaTanlang: "Select date",
     aiHisoblash: "Calculate calories (AI)",
     hisoblanmoqda: "Calculating...",
+    maxfiylikSiyosati: "Privacy Policy",
   },
 };

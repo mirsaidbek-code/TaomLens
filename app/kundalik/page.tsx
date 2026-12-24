@@ -99,7 +99,7 @@ export default function KundalikSahifa() {
               type="date"
               value={sana}
               onChange={(e) => e.target.value && setSana(e.target.value)}
-              className="flex-1 h-11 px-3 rounded-kichik border-[1.5px] border-chegara bg-white text-matn"
+              className="flex-1 h-11 px-3 rounded-kichik border-[1.5px] border-chegara bg-sirt text-matn"
             />
             <button
               type="button"
@@ -123,7 +123,7 @@ export default function KundalikSahifa() {
             {t.uglevod} {jamiUgl} {t.gramm}
           </p>
           {oshdi && (
-            <div className="bg-[#fdecec] text-xato text-xs font-semibold rounded-kichik px-3 py-2">
+            <div className="bg-xato-fon text-xato text-xs font-semibold rounded-kichik px-3 py-2">
               {t.oshdi}: +{jamiKal - norma} {t.kkal}
             </div>
           )}
@@ -152,7 +152,7 @@ export default function KundalikSahifa() {
                       className="h-12 w-12 rounded-full object-cover flex-none"
                     />
                   ) : (
-                    <div className="h-12 w-12 rounded-full bg-[#e4efe6] flex items-center justify-center text-xl flex-none">
+                    <div className="h-12 w-12 rounded-full bg-rasm-fon flex items-center justify-center text-xl flex-none">
                       🍽️
                     </div>
                   )}

@@ -111,7 +111,7 @@ export function OvqatTahrirModal({ yozuv, onYopish, onYangilandi }: Props) {
           <input
             value={nomi}
             onChange={(e) => setNomi(e.target.value)}
-            className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white"
+            className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt"
           />
         </label>
 
@@ -123,7 +123,7 @@ export function OvqatTahrirModal({ yozuv, onYopish, onYangilandi }: Props) {
               min={0}
               value={gramm}
               onChange={(e) => setGramm(e.target.value)}
-              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white"
+              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt"
             />
           </label>
           <label className="flex flex-col gap-1 text-sm text-matn-ikkinchi">
@@ -133,7 +133,7 @@ export function OvqatTahrirModal({ yozuv, onYopish, onYangilandi }: Props) {
               min={0}
               value={kaloriya}
               onChange={(e) => setKaloriya(e.target.value)}
-              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-white"
+              className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt"
             />
           </label>
         </div>
@@ -146,7 +146,7 @@ export function OvqatTahrirModal({ yozuv, onYopish, onYangilandi }: Props) {
               min={0}
               value={oqsil}
               onChange={(e) => setOqsil(e.target.value)}
-              className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-white text-sm"
+              className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt text-sm"
             />
           </label>
           <label className="flex flex-col gap-1 text-xs text-matn-ikkinchi">
@@ -156,7 +156,7 @@ export function OvqatTahrirModal({ yozuv, onYopish, onYangilandi }: Props) {
               min={0}
               value={yog}
               onChange={(e) => setYog(e.target.value)}
-              className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-white text-sm"
+              className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt text-sm"
             />
           </label>
           <label className="flex flex-col gap-1 text-xs text-matn-ikkinchi">
@@ -166,7 +166,7 @@ export function OvqatTahrirModal({ yozuv, onYopish, onYangilandi }: Props) {
               min={0}
               value={uglevod}
               onChange={(e) => setUglevod(e.target.value)}
-              className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-white text-sm"
+              className="h-11 px-2.5 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt text-sm"
             />
           </label>
         </div>
@@ -205,7 +205,7 @@ export function OvqatTahrirModal({ yozuv, onYopish, onYangilandi }: Props) {
           type="button"
           onClick={ochir}
           disabled={jarayon}
-          className="h-12 rounded-kichik border-[1.5px] border-xato text-xato font-semibold bg-white disabled:opacity-50"
+          className="h-12 rounded-kichik border-[1.5px] border-xato text-xato font-semibold bg-sirt disabled:opacity-50"
         >
           {t.ochirish}
         </button>

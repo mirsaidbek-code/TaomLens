@@ -20,6 +20,7 @@ Format: `sana · qaror · sabab`
 - 2026-12-23 · dizayn tizimi tasdiqlandi (Variant A: Yashil sokin) · ishonch va tinchlik, toza yuzalar
 - 2026-12-23 · maket vositasi: prototip.html · Stitch MCP muhitda yo'q
 - 2026-12-23 · Gemini 2.5 Flash bepul tarifi va maxfiylik · bepul tarif ~5-10 RPM, ~250-500 RPD (100 foydalanuvchi x 3 rasm = 300/kun chegarada); bepul tarifda ma'lumot Google tomonidan o'qitishda ishlatiladi, shuning uchun Gemini'ga faqat ovqat rasmi yuboriladi (ism/vazn/email yuborilmaydi) va rozilik olinadi; yuklama oshsa pullik tarifga o'tiladi
+- 2026-12-24 · DESIGN.md: Yorug' va Qorong'i (Light/Dark) mavzu qo'shildi · foydalanuvchi so'rovi, barcha ekranlarda tungi ko'rish qulayligi
 
 ## OCHIQ SAVOLLAR
 
