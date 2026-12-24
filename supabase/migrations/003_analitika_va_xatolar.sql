@@ -21,6 +21,8 @@ drop policy if exists "analitika_insert_own" on analitika_hodisalar;
 create policy "analitika_insert_own" on analitika_hodisalar
   for insert with check (auth.uid() = user_id or user_id is null);
 
+grant insert on table public.analitika_hodisalar to authenticated, anon;
+
 -- Muvaffaqiyat mezoni ko'rinishi: har kuni nechta foydalanuvchi rasm tahlil qildi va faol bo'ldi
 create or replace view kunlik_statistika as
 select

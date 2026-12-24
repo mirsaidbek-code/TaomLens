@@ -114,3 +114,10 @@ create policy "rasm_delete_own" on storage.objects
     bucket_id = 'ovqat-rasmlari'
     and auth.uid()::text = (storage.foldername(name))[1]
   );
+
+-- 5. Jadval darajasidagi ruxsatlar (RLS ustidan)
+grant usage on schema public to authenticated, anon;
+grant select, insert, update, delete on table public.profillar to authenticated;
+grant select, insert, update, delete on table public.ovqat_yozuvlari to authenticated;
+grant select, insert, update, delete on table public.ovqat_tarkibi to authenticated;
+
