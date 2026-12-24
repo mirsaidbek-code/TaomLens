@@ -64,6 +64,14 @@ export async function PUT(request: Request) {
     )
       ? b.maqsad
       : "saqlash";
+    const rawMaqsadVazn =
+      maqsad === "saqlash" || b.maqsad_vazn_kg === "" || b.maqsad_vazn_kg == null
+        ? null
+        : Math.min(300, Math.max(20, Number(b.maqsad_vazn_kg)));
+    const maqsadVaznKg =
+      rawMaqsadVazn !== null && Number.isFinite(rawMaqsadVazn)
+        ? rawMaqsadVazn
+        : null;
     const til: Til = b.til === "ru" || b.til === "en" ? b.til : "uz";
     const rozilik = Boolean(b.rozilik_berilgan);
 
@@ -81,6 +89,7 @@ export async function PUT(request: Request) {
       vaznKg,
       faollik,
       maqsad,
+      maqsadVaznKg,
     });
 
     const { data, error } = await supabase
@@ -94,6 +103,7 @@ export async function PUT(request: Request) {
         yosh,
         boy_sm: boySm,
         vazn_kg: vaznKg,
+        maqsad_vazn_kg: maqsadVaznKg,
         faollik,
         maqsad,
         kunlik_kaloriya: norma.kaloriya,

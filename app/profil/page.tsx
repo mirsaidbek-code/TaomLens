@@ -24,6 +24,7 @@ export default function ProfilSahifa() {
   const [yosh, setYosh] = useState("25");
   const [boySm, setBoySm] = useState("168");
   const [vaznKg, setVaznKg] = useState("68");
+  const [maqsadVaznKg, setMaqsadVaznKg] = useState("62");
   const [faollik, setFaollik] = useState<Faollik>("ortacha");
   const [maqsad, setMaqsad] = useState<Maqsad>("ozish");
   const [rozilik, setRozilik] = useState(false);
@@ -48,6 +49,9 @@ export default function ProfilSahifa() {
           setYosh(String(d.profil.yosh || 25));
           setBoySm(String(d.profil.boy_sm || 168));
           setVaznKg(String(d.profil.vazn_kg || 68));
+          setMaqsadVaznKg(
+            d.profil.maqsad_vazn_kg != null ? String(d.profil.maqsad_vazn_kg) : "",
+          );
           setFaollik(d.profil.faollik || "ortacha");
           setMaqsad(d.profil.maqsad || "ozish");
           setRozilik(Boolean(d.profil.rozilik_berilgan));
@@ -76,6 +80,8 @@ export default function ProfilSahifa() {
     vaznKg: Number(vaznKg) || 68,
     faollik,
     maqsad,
+    maqsadVaznKg:
+      maqsad !== "saqlash" && maqsadVaznKg ? Number(maqsadVaznKg) : null,
   });
 
   async function saqla(e: FormEvent) {
@@ -96,6 +102,8 @@ export default function ProfilSahifa() {
           yosh: Number(yosh),
           boy_sm: Number(boySm),
           vazn_kg: Number(vaznKg),
+          maqsad_vazn_kg:
+            maqsad !== "saqlash" && maqsadVaznKg ? Number(maqsadVaznKg) : null,
           faollik,
           maqsad,
           til,
@@ -229,6 +237,22 @@ export default function ProfilSahifa() {
               </select>
             </label>
 
+            {maqsad !== "saqlash" && (
+              <label className="flex flex-col gap-1 text-sm text-matn-ikkinchi">
+                {t.maqsadVazn}
+                <input
+                  type="number"
+                  min={20}
+                  max={300}
+                  step="0.1"
+                  value={maqsadVaznKg}
+                  onChange={(e) => setMaqsadVaznKg(e.target.value)}
+                  placeholder={maqsad === "ozish" ? "62" : "78"}
+                  className="h-12 px-3 rounded-kichik border-[1.5px] border-chegara text-matn bg-sirt focus:outline-none focus:border-asosiy"
+                />
+              </label>
+            )}
+
             <label className="flex flex-col gap-1 text-sm text-matn-ikkinchi">
               {t.tilNomi}
               <select
@@ -254,6 +278,22 @@ export default function ProfilSahifa() {
               {t.oqsil} {hisob.oqsil} {t.gramm} · {t.yog} {hisob.yog} {t.gramm} ·{" "}
               {t.uglevod} {hisob.uglevod} {t.gramm}
             </p>
+            {hisob.farqKg !== null && !hisob.maqsadVaznXato && (
+              <p className="text-sm font-semibold text-matn">
+                {vaznKg} kg → {maqsadVaznKg} kg (
+                {hisob.farqKg > 0 ? `+${hisob.farqKg}` : hisob.farqKg} kg)
+                {hisob.taxminiyHafta
+                  ? ` · ${t.taxminiyMuddat}: ~${hisob.taxminiyHafta} ${t.hafta}`
+                  : ""}
+              </p>
+            )}
+            {hisob.maqsadVaznXato && (
+              <p className="text-xs text-xato bg-xato-fon rounded-kichik p-2.5">
+                {maqsad === "ozish"
+                  ? t.maqsadVaznOgohOzish
+                  : t.maqsadVaznOgohSemirish}
+              </p>
+            )}
             {hisob.yoshOgohlantirish && (
               <p className="text-xs text-xato bg-xato-fon rounded-kichik p-2.5">
                 {t.yoshOgoh}

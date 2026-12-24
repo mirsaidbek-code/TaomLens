@@ -71,6 +71,11 @@ export type Lugat = {
   aiHisoblash: string;
   hisoblanmoqda: string;
   maxfiylikSiyosati: string;
+  maqsadVazn: string;
+  taxminiyMuddat: string;
+  hafta: string;
+  maqsadVaznOgohOzish: string;
+  maqsadVaznOgohSemirish: string;
 };
 
 export const LUGAT: Record<Til, Lugat> = {
@@ -149,6 +154,11 @@ export const LUGAT: Record<Til, Lugat> = {
     aiHisoblash: "Kaloriyani hisoblash (AI)",
     hisoblanmoqda: "Hisoblanmoqda...",
     maxfiylikSiyosati: "Maxfiylik siyosati",
+    maqsadVazn: "Maqsadli vazn (kg)",
+    taxminiyMuddat: "Taxminiy muddat",
+    hafta: "hafta",
+    maqsadVaznOgohOzish: "Ozish uchun maqsadli vazn hozirgi vazndan kichik bo'lishi kerak.",
+    maqsadVaznOgohSemirish: "Vazn olish uchun maqsadli vazn hozirgi vazndan katta bo'lishi kerak.",
   },
   ru: {
     shior: "Сфотографируйте еду — ИИ посчитает калории и БЖУ.",
@@ -225,6 +235,11 @@ export const LUGAT: Record<Til, Lugat> = {
     aiHisoblash: "Рассчитать калории (ИИ)",
     hisoblanmoqda: "Расчёт...",
     maxfiylikSiyosati: "Политика конфиденциальности",
+    maqsadVazn: "Целевой вес (кг)",
+    taxminiyMuddat: "Примерный срок",
+    hafta: "нед.",
+    maqsadVaznOgohOzish: "Для похудения целевой вес должен быть меньше текущего.",
+    maqsadVaznOgohSemirish: "Для набора массы целевой вес должен быть больше текущего.",
   },
   en: {
     shior: "Snap a photo of your meal — AI calculates calories and macros.",
@@ -301,5 +316,10 @@ export const LUGAT: Record<Til, Lugat> = {
     aiHisoblash: "Calculate calories (AI)",
     hisoblanmoqda: "Calculating...",
     maxfiylikSiyosati: "Privacy Policy",
+    maqsadVazn: "Target weight (kg)",
+    taxminiyMuddat: "Estimated duration",
+    hafta: "wks",
+    maqsadVaznOgohOzish: "Target weight must be lower than current weight to lose weight.",
+    maqsadVaznOgohSemirish: "Target weight must be higher than current weight to gain weight.",
   },
 };

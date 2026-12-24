@@ -13,6 +13,8 @@ import { TilAlmashtirgich, useTil } from "@/components/TilProvider";
 type Profil = {
   ism: string;
   til: "uz" | "ru" | "en";
+  vazn_kg?: number;
+  maqsad_vazn_kg?: number | null;
   kunlik_kaloriya: number;
   kunlik_oqsil: number;
   kunlik_yog: number;
@@ -108,6 +110,9 @@ export default function BoshSahifa() {
             <h1 className="font-sarlavha text-2xl font-bold">{t.bugun}</h1>
             <p className="text-sm text-matn-ikkinchi">
               {bugunMatn}
+              {profil?.vazn_kg && profil?.maqsad_vazn_kg
+                ? ` · ${profil.vazn_kg} → ${profil.maqsad_vazn_kg} kg`
+                : ""}
             </p>
           </div>
           <TilAlmashtirgich />
