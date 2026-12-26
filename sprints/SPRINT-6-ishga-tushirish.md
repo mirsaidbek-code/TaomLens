@@ -6,7 +6,7 @@
 
 ## Tasklar
 
-- [ ] Vercel'ga chiqarish va domen ulash
+- [x] Vercel'ga chiqarish va domen ulash
 - [x] Xatolar monitoringi (jonli saytdagi xatolarni ko'rish usuli)
 - [ ] Supabase ma'lumotlar zaxira nusxasi
 - [x] Maxfiylik siyosati va foydalanish shartlari sahifasi

@@ -13,7 +13,7 @@
   h1{font-size:34px;line-height:1.15;margin:0}
   .holat{color:var(--soft);margin:8px 0 0;font-size:18px}
   .hero{display:flex;gap:32px;align-items:center;margin:32px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
-  .ring{flex:none;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) 320.40000000000003deg,var(--line) 0)}
+  .ring{flex:none;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) 331.2deg,var(--line) 0)}
   .ring div{width:104px;height:104px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;font-weight:800}
   .hero-son{font-size:20px;margin:0}
   .hero-son b{font-size:28px}
@@ -58,9 +58,9 @@
   <p class="holat">Hozir: SPRINT 5 — integratsiya</p>
 
   <div class="hero">
-    <div class="ring" role="img" aria-label="89 foiz bajarildi"><div>89%</div></div>
+    <div class="ring" role="img" aria-label="92 foiz bajarildi"><div>92%</div></div>
     <div>
-      <p class="hero-son"><b>32</b> / 36 task bajarildi</p>
+      <p class="hero-son"><b>33</b> / 36 task bajarildi</p>
       <p class="kichik">4 / 6 sprint yakunlangan</p>
     </div>
   </div>
@@ -134,10 +134,10 @@
             <span class="pill jarayonda">Jarayonda</span>
           </div>
           <p class="sp-maqsad">Real foydalanuvchilar sayt orqali bemalol foydalana olsin.</p>
-          <div class="bar"><div class="fill" style="width:50%"></div></div>
-          <p class="sp-son">3 / 6 task · 50%</p>
+          <div class="bar"><div class="fill" style="width:67%"></div></div>
+          <p class="sp-son">4 / 6 task · 67%</p>
         </summary>
-        <ul class="tasks"><li class=""><span class="box"></span><span>Vercel'ga chiqarish va domen ulash</span></li><li class="ok"><span class="box">✓</span><span>Xatolar monitoringi (jonli saytdagi xatolarni ko'rish usuli)</span></li><li class=""><span class="box"></span><span>Supabase ma'lumotlar zaxira nusxasi</span></li><li class="ok"><span class="box">✓</span><span>Maxfiylik siyosati va foydalanish shartlari sahifasi</span></li><li class="ok"><span class="box">✓</span><span>Analitika: kunlik faol foydalanuvchilar va kuniga rasm olganlar soni (muvaffaqiyat mezoni shu)</span></li><li class=""><span class="box"></span><span>Birinchi 10 ta foydalanuvchini qabul qilish (tanishlar, Telegram, Instagram) va fikr yig'ish</span></li></ul>
+        <ul class="tasks"><li class="ok"><span class="box">✓</span><span>Vercel'ga chiqarish va domen ulash</span></li><li class="ok"><span class="box">✓</span><span>Xatolar monitoringi (jonli saytdagi xatolarni ko'rish usuli)</span></li><li class=""><span class="box"></span><span>Supabase ma'lumotlar zaxira nusxasi</span></li><li class="ok"><span class="box">✓</span><span>Maxfiylik siyosati va foydalanish shartlari sahifasi</span></li><li class="ok"><span class="box">✓</span><span>Analitika: kunlik faol foydalanuvchilar va kuniga rasm olganlar soni (muvaffaqiyat mezoni shu)</span></li><li class=""><span class="box"></span><span>Birinchi 10 ta foydalanuvchini qabul qilish (tanishlar, Telegram, Instagram) va fikr yig'ish</span></li></ul>
       </details></div>
   <section class="panel"><h2>Keyingi qadam</h2><p>Keyingi: .env.local ga Supabase va Gemini kalitlarini kiritib, 15-20 ta haqiqiy taom rasmida sinov o'tkazing; keyin S6 (Vercel deploy).</p></section>
   <section class="panel"><h2>Oxirgi hisobotlar</h2><ul class="log"><li><span class="log-s">S6</span>2026-12-24: Maxfiylik siyosati sahifasi (3 tilda), DAU/rasm analitikasi, xatolar monitoringi va DEPLOY.md qo'shildi (app/maxfiylik/page.tsx, app/error.tsx, app/api/xato/route.ts, supabase/migrations/003_analitika_va_xatolar.sql, DEPLOY.md)</li><li><span class="log-s">S5</span>2026-12-24: Gemini 2.5 Flash server-only integratsiya, qayta urinish, o'zbek taomlari prompti va 3 tilli strukturalangan JSON javob sozlandi (lib/gemini.ts, app/api/tahlil/route.ts)</li><li><span class="log-s">S4</span>2026-12-24: AI natijasini porsiya/gramm bo'yicha tahrirlash, saqlangan ovqatni tahrirlash/o'chirish, qo'lda kiritish, me'yor ogohlantirishi va Uz/Ru/En 3 til qo'shildi (app/qoshish/page.tsx, app/qolda/page.tsx, components/OvqatTahrirModal.tsx, lib/til.ts)</li><li><span class="log-s">S3</span>2026-12-24: Supabase Auth (@supabase/ssr), proxy himoya, profil onboarding, xavfsiz Mifflin-St Jeor norma va RLS siyosatlari qo'shildi (proxy.ts, app/kirish/page.tsx, app/profil/page.tsx, lib/norma.ts, app/api/profil/route.ts)</li><li><span class="log-s">S2</span>2026-12-24: To'liq DB migratsiyasi, shaxsiy Storage ombori, kundalik sana tanlash va BJU yig'indisi qo'shildi (supabase/migrations/002_profillar_va_tarkib.sql, app/api/ovqat/route.ts, app/kundalik/page.tsx)</li><li><span class="log-s">S1</span>2026-12-23: Next.js skeleti, Supabase jadvali, Gemini rasm tahlili va bosh sahifa qurildi, build tekshirildi (app/page.tsx, app/api/tahlil/route.ts, app/api/ovqat/route.ts, lib/gemini.ts, supabase/migrations/001_ovqat_yozuvlari.sql)</li></ul></section>
